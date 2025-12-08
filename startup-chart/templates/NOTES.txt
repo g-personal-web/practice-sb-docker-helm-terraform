@@ -1,0 +1,9 @@
+1. Get the application URL by running these commands after installation:
+
+  NOTE: For a `ClusterIP` Service you may need port-forwarding or an ingress.
+
+  kubectl get svc --namespace {{ .Release.Namespace }} -l app.kubernetes.io/instance={{ .Release.Name }}
+
+2. To port-forward locally (example):
+
+  kubectl port-forward svc/{{ include "startup.fullname" . }} 8080:{{ .Values.service.port }}
